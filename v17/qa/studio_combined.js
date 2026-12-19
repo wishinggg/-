@@ -1,0 +1,24 @@
+(()=>{
+const eq=(actual,expect,msg)=>{if(JSON.stringify(actual)!==JSON.stringify(expect))throw Error(msg+': '+JSON.stringify(actual)+' ≠ '+JSON.stringify(expect))};
+const old=JSON.parse(JSON.stringify(S));
+validate244(old);
+const restored=initWorld(old);
+eq(restored.week,1,'legacy v1.5 save loads');
+S.week=10; const startCash=S.cash;
+autoSupply=()=>{};demand=()=>8;
+const p={name:'G1',gen:1,stock:40,sold:0,parts:[0,0,0,0,0,0],price:200,remaining:0,lastSales:0,spent:400,fee:99,partner:0,users:100,weekly:0,revenue:0,auto:false};
+const q={name:'G2',gen:2,bc16:0,stock:20,sold:0,parts:p.parts.slice(),price:220,remaining:1,lastSales:0,spent:200,fee:90,partner:0,users:0,weekly:0,revenue:0,auto:false};
+p.next=q;S.lab.products[1]=p;
+factoryWeek(p,1);
+eq([S.lab.products[1]===q,q.users,q.launch16,pgRows16(1)[0].users,retiredShelf16(S,false)[0].stock,S.cash-startCash],[true,108,10,108,32,1600],'native swap, archived stock, no salvage');
+eq([pgCan16(1,2,1),pgCan16(1,1,2),pgCan16(1,1,1)],[false,false,true],'native compatibility isolation');
+eq([pgReach16({platform:6,rigGens16:{6:1}}),pgReach16({platform:6,rigGens16:{6:2}})],[108,0],'existing base vs incompatible new generation');
+S.week++;factoryWeek(q,1);
+eq([q.users,q.sold,q.stock,retiredExtra16(1,1),S.cash-startCash],[118,8,12,2,3680],'new and old unit/cash accounting');
+eq([pgReach16({platform:6,rigGens16:{6:1}}),pgReach16({platform:6,rigGens16:{6:2}})],[110,8],'sell-through augments only the old cohort');
+settleRetired16(q,1);eq([retiredExtra16(1,1),S.cash-startCash],[2,3680],'no repeat weekly clearance');
+q.bc16=1;eq([pgCan16(1,2,1),pgReach16({platform:6,rigGens16:{6:1}})],[true,118],'optional backward compatibility');
+q.endWeek16=S.week;q.auto=true;eq(stoppedRig16(q,S.week),true,'cutoff effective at scheduled week');
+const round=JSON.parse(JSON.stringify(S));eq([round.tech16.platforms.byLine[1][0].gen,round.tech16.lifecycle.archive[0].stock,round.lab.products[1].bc16],[1,30,1],'cohorts, old stock and compatibility survive export');
+return 'Studio95 combined checks passed: legacy save, factory swap, compatibility, accounting, idempotency, cutoff, save round-trip';
+})();

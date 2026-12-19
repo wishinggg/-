@@ -1,0 +1,32 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const source=fs.readFileSync(path.join(__dirname,'../v17-equity.js'),'utf8');
+const ctx=vm.createContext({assert});
+vm.runInContext(`
+let S={week:1,cash:50000,fans:0,works:[]},ok=true,commits=0;
+const cost=()=>5000,log=()=>{},commit=()=>commits++,toast=()=>{},confirm=()=>ok,fmt=String,money=n=>'¥'+n,tip=String,btn=(label)=>label;
+`+source+`
+assert.equal(eq17Valid(S),true);
+assert.equal(eq17Panel().includes('100.00%'),true);assert.equal(S.capital17,undefined);
+assert.equal(eq17Dividend(S,100).gross,0);
+S.capital17={bank:{test:1}};
+ok=false;eq17Issue(10);assert.equal(S.cash,50000);assert.equal(S.capital17.equity,undefined);
+ok=true;assert.ok(eq17Quote(S,30).reason);eq17Issue(10);assert.equal(eq17State().rounds.length,1);assert.equal(eq17Valid(S),true);assert.equal(S.capital17.bank.test,1);
+assert.equal(S.cash,50000+eq17State().rounds[0].raised);
+const funds=S.cash;eq17Issue(10);assert.equal(S.cash,funds);assert.equal(eq17Dividend(S,25).gross,0);
+S.cash=400000;S.works=[{rev:180000,spent:80000}];S.week=14;eq17Issue(30);assert.equal(eq17Controlled(),true);
+S.week=27;eq17Issue(30);assert.equal(eq17Controlled(),false);assert.equal(eq17Valid(S),true);
+assert.ok(eq17Quote(S,30).reason);assert.ok(eq17Dividend(S,50).reason);
+S.week=40;assert.equal(eq17Quote(S,10).reason,'');assert.ok(eq17Quote(S,20).reason);
+const treasury=S.cash;assert.ok(eq17AcquisitionOK(5000));assert.equal(eq17AcquisitionOK(treasury),false);
+const before=JSON.stringify(S);eq17Issue(999);eq17Pay(NaN);ok=false;eq17Pay(25);assert.equal(JSON.stringify(S),before);
+ok=true;const d=eq17Dividend(S,25);assert.equal(d.base,100000);assert.equal(d.gross,25000);assert.equal(d.gross,d.others+d.founder);
+eq17Pay(25);assert.equal(S.cash,treasury-d.gross);assert.equal(eq17State().founderPaid,d.founder);assert.equal(eq17State().paid,25000);
+eq17Pay(25);eq17Week();assert.equal(S.cash,treasury-25000);assert.equal(eq17Valid(JSON.parse(JSON.stringify(S))),true);
+S.week+=13;assert.equal(eq17Dividend(S,25).base,75000);S.cash=64000;assert.equal(eq17Dividend(S,25).base,0);
+S.cash=900000;S.works.push({rev:0,spent:120000});assert.equal(eq17Dividend(S,25).base,0);
+const saved=JSON.parse(JSON.stringify(S));saved.capital17.equity.rounds[0].shares++;assert.equal(eq17Valid(saved),false);
+const malformed=JSON.parse(JSON.stringify(S));malformed.capital17.equity.lastGross=1;assert.equal(eq17Valid(malformed),false);
+assert.equal(eq17Valid({capital17:{equity:null}}),false);assert.equal(eq17Valid({week:1,capital17:{bank:{}}}),true);
+`,ctx);
+console.log('PASS: migration, seed gating, cancellation, bank preservation, cash conservation, deterministic dilution, governance, payout constraints, save validation');

@@ -1,0 +1,102 @@
+[
+  [
+    "从出租屋到游戏帝国 V1.5 RC1</title>",
+    "从出租屋到游戏帝国 V1.6 技术革命 · 开发预览</title>"
+  ],
+  [
+    "从出租屋到游戏帝国　 ·　 v1.5 RC1</footer>",
+    "从出租屋到游戏帝国　 ·　 v1.6 技术革命 · 开发预览</footer>"
+  ],
+  [
+    "<span>V1.5 RC1</span>",
+    "<span>V1.6 · 技术革命 · 开发预览</span>"
+  ],
+  [
+    "modal('制作人手册',tip('1.5 · ",
+    "modal('制作人手册',tip('1.6 开发预览 · 技术中心可配置引擎授权与硬件换代；旧机仍可售完预制库存。<br>1.5 · "
+  ],
+  [
+    "salvage=Math.floor(p.stock*specRig(i,p.parts).unit/2)",
+    "salvage=archiveForSwap16(p,i)"
+  ],
+  [
+    "log('第 '+n.gen+' 代上市，旧机库存回收 '+money(salvage))",
+    "log('第 '+n.gen+' 代上市，旧机停产清库：余货 '+fmt(p.stock)+' 台，按旧价八折继续销售')"
+  ],
+  [
+    "旧机继续销售至换代，余货按成本五折回收。用户与游戏库保留。",
+    "换代后旧机停产，余货按旧价八折继续销售。用户保留；游戏按兼容方案运行。"
+  ],
+  [
+    "旧机余货按成本五折回收。",
+    "旧机将停产，余货按原售价八折清售。"
+  ],
+  [
+    "换代并按原规则回收旧库存",
+    "换代并将旧机转入停产清库"
+  ],
+  [
+    "if(before&&!p.stock&&!p.next&&!p.order){",
+    "if(before&&!p.stock&&!p.next&&!p.order&&!stoppedRig16(p,S.week)){"
+  ],
+  [
+    "m=specRig(i,a),b=S.lab,why=[],h=hardware[i],bill=m.fee+qty*m.unit",
+    "m=pgSpec16(rig,specRig(i,a)),b=S.lab,why=[],h=hardware[i],bill=m.fee+qty*m.unit"
+  ],
+  [
+    "<div id=\"quoteRig\"></div>",
+    "${pgChoice16(rig)}<div id=\"quoteRig\"></div>"
+  ],
+  [
+    "p={parts:[...parts],gen,name:allowed242",
+    "p={parts:[...parts],gen,bc16:pgMode16(rig),name:allowed242"
+  ],
+  [
+    "function firstRig245(p){log(",
+    "function firstRig245(p){p.launch16=S.week;log("
+  ],
+  [
+    "n.users=p.users;n.revenue=p.revenue;",
+    "pgArchive16(p,i);n.users=p.users;n.revenue=p.revenue;"
+  ],
+  [
+    "n.name+' 上市，兼容历代游戏。'",
+    "n.name+' 上市：'+pgLabel16(pgMode16(n))+'。'"
+  ],
+  [
+    "cfg:{...draft,cover213:chosen213()}",
+    "cfg:{...draft,rigGens16:pgNewTags16(draft),cover213:chosen213()}"
+  ],
+  [
+    "w.port13={i,team:n,price:v,reach:t.reach",
+    "pgStamp16(w.cfg,i);w.port13={i,team:n,price:v,reach:t.reach"
+  ],
+  [
+    "Math.max(0,(S.lab.products[q.platform-5]?.users||0)-sold)",
+    "Math.max(0,pgReach16(q)-sold)"
+  ],
+  [
+    "S.works.filter(w=>w.cfg?.platform===5+i||editions13(w).some(e=>e.i===5+i))",
+    "S.works.filter(w=>(w.cfg?.platform===5+i||editions13(w).some(e=>e.i===5+i))&&pgPlay16(w.cfg,i,p))"
+  ],
+  [
+    "if(p&&S.week-w.launch<=12)n+=",
+    "if(pgPlay16(q,q.platform-5,p)&&S.week-w.launch<=12)n+="
+  ],
+  [
+    "if(age>0&&hardware13(e.i)&&age<=12)n+=",
+    "if(age>0&&hardware13(e.i)&&age<=12&&pgPlay16(target,e.i-5,live(e.i-5)))n+="
+  ],
+  [
+    "if(!p.remaining)previewPrice()}",
+    "if(!p.remaining){previewPrice();$('prod').insertAdjacentHTML('beforeend',pgHistory16(i,p))}}"
+  ],
+  [
+    "function setup(){draft.eco13=reachFactor13();",
+    "function setup(){delete draft.rigGens16;draft.eco13=reachFactor13();"
+  ],
+  [
+    "const posters=[0,1,2,3].map((g,i)=>",
+    ";\n/* v1.6 console generations. Slots 1/2 are native platform ids 6/7.\n   Legacy saves have no per-generation user data; pre-upgrade installed bases remain intact. */\nfunction pgN16(n){return Number.isSafeInteger(n)&&n>=0?n:0}\nfunction pgMode16(p){return p&&[0,1,2].includes(p.bc16)?p.bc16:p&&p.gen>1?2:0}\nfunction pgLabel16(n){return ['只运行本代游戏','兼容上代原生游戏','继承上代可运行的游戏库'][n]}\nfunction pgRows16(i,make=false){\n if(make){S.tech16??={};S.tech16.platforms??={};S.tech16.platforms.byLine??={};S.tech16.platforms.byLine[i]??=[]}\n let a=S.tech16?.platforms?.byLine?.[i];return Array.isArray(a)?a:[]\n}\nfunction pgGeneration16(p){return Math.max(1,pgN16(p?.gen))}\nfunction pgSku16(i,gen,candidate){\n if(candidate&&pgGeneration16(candidate)===gen&&[0,1,2].includes(candidate.bc16))return candidate;\n let active=S.lab.products[i];if(active&&pgGeneration16(active)===gen)return active;\n return pgRows16(i).find(x=>x.gen===gen)||(candidate&&pgGeneration16(candidate)===gen?candidate:null)\n}\nfunction pgCan16(i,hardware,native,candidate){\n if(!Number.isSafeInteger(native)||native<1||!Number.isSafeInteger(hardware)||native>hardware)return false;\n if(hardware===native)return true;\n let gen=hardware;for(let hops=0;gen>native&&hops<=pgRows16(i).length+2;hops++,gen--){\n  const p=pgSku16(i,gen,candidate);if(!p)return false;\n  const mode=pgMode16(p);if(!mode)return false;if(gen-1===native)return true;if(mode===1)return false;\n }return false\n}\nfunction pgNative16(q,i){return pgN16(q?.rigGens16?.[5+i])||pgGeneration16(S.lab.products[i])}\nfunction pgStamp16(q,target){\n if(!q||!(target===6||target===7))return;\n q.rigGens16??={};if(!q.rigGens16[target])q.rigGens16[target]=pgGeneration16(S.lab.products[target-5])\n}\nfunction pgNewTags16(q){let v={rigGens16:{}};for(let f of [q.platform,...extra13(q)])pgStamp16(v,f);return v.rigGens16}\nfunction pgPast16(i,r){let extra=typeof retiredExtra16==='function'?retiredExtra16(i,r.gen):0;return pgN16(r.users)+pgN16(extra)}\nfunction pgArchive16(p,i){\n const a=pgRows16(i,true),gen=pgGeneration16(p),f=5+i;\n if(!a.some(r=>r.gen===gen)){\n  const oldUsers=a.reduce((n,r)=>n+pgPast16(i,r),0);\n  a.push({gen,name:p.name,users:Math.max(0,pgN16(p.users)-oldUsers),bc16:pgMode16(p),launchWeek:p.launch16||null,endedWeek:S.week})\n }\n for(const w of S.works)if(w.cfg&&(w.cfg.platform===f||editions13(w).some(e=>e.i===f)||w.port13?.i===f))pgStamp16(w.cfg,f);\n for(const lane of pool13()){const q=task9(lane)?.cfg;if(q&&(q.platform===f||extra13(q).includes(f)))pgStamp16(q,f)}\n p.next.launch16=S.week\n}\nfunction pgReach16(q){\n const i=q.platform-5,p=S.lab.products[i];if(!p)return 0;\n const native=pgNative16(q,i),gen=pgGeneration16(p);let rest=pgN16(p.users),ok=0;\n for(const r of pgRows16(i)){const users=Math.min(rest,pgPast16(i,r));rest-=users;if(pgCan16(i,r.gen,native))ok+=users}\n return ok+(pgCan16(i,gen,native)?rest:0)\n}\nfunction pgPlay16(q,i,p){return !!p&&pgCan16(i,pgGeneration16(p),pgNative16(q,i),p)}\nfunction pgSpec16(r,m){\n if(!r||pgGeneration16(r)<2)return m;\n const mode=pgMode16(r);return {...m,fee:m.fee+Math.round(m.fee*[0,.12,.28][mode]),weeks:m.weeks+[0,1,2][mode]}\n}\nfunction pgChoice16(r){\n if(pgGeneration16(r)<2)return '';\n let m=pgMode16(r);return '<label class=\"selectbox\">向下兼容<select aria-label=\"换代兼容方案\" onchange=\"rig.bc16=+this.value;billRig()\">'+[0,1,2].map(n=>'<option value=\"'+n+'\" '+(n===m?'selected':'')+'>'+pgLabel16(n)+' · '+['无额外投入','研发费 +12% / +1 周','研发费 +28% / +2 周'][n]+'</option>').join('')+'</select></label>'\n}\nfunction pgHistory16(i,p){\n let a=pgRows16(i),total=pgN16(p.users),old=Math.min(total,a.reduce((n,r)=>n+pgPast16(i,r),0));\n const lines=a.map(r=>'G'+r.gen+' · '+esc(r.name)+'：'+fmt(pgPast16(i,r))+' 台；第 '+r.endedWeek+' 周换代');\n lines.push('G'+pgGeneration16(p)+' · '+esc(p.name)+'：'+fmt(total-old)+' 台；'+pgLabel16(pgMode16(p)));\n return '<section class=\"rigNote\"><b>主机世代档案</b><br>'+lines.join('<br>')+'<br>旧机不会运行新机原生游戏。已售软件和存量玩家不因换代清空。</section>'\n}\n;\n;\n/* Studio95 1.6 — factory lifecycle. Uses native weekly accounting.\n * Install in original classic script after declarations. Replace native upgrade245's\n * half-cost salvage expression with archiveForSwap16(p,i), returning zero. */\nfunction retiredShelf16(s, write) {\n  const t=s.tech16;\n  if (t && t.lifecycle && Array.isArray(t.lifecycle.archive)) return t.lifecycle.archive;\n  if (!write) return [];\n  if (!s.tech16) s.tech16={};\n  s.tech16.lifecycle={version:1,archive:[]};return s.tech16.lifecycle.archive;\n}\nfunction retiredExtra16(i,gen){const r=retiredShelf16(S,false).find(r=>r.i===i&&r.gen===gen);return r?r.extraSold:0}\nfunction stoppedRig16(p,w){return !!p&&Number.isSafeInteger(p.endWeek16)&&w>=p.endWeek16}\nfunction archiveForSwap16(p,i){\n  const a=retiredShelf16(S,true);\n  if(!a.some(r=>r.i===i&&r.gen===p.gen)){\n    a.push({i,gen:p.gen,name:p.name,parts:p.parts.slice(),price:Math.max(50,Math.floor(p.price*.8)),\n      stock:p.stock,extraSold:0,turnover:0,retired:S.week,lastWeek:S.week,\n      pending:p.order?p.order.qty:0,due:p.order?S.week+p.order.wait:S.week});\n  }\n  return 0;\n}\nfunction settleRetired16(p,i) {\n  if(!p||p.remaining)return;\n  const a=retiredShelf16(S,false).filter(r=>r.i===i&&r.lastWeek<S.week&&(r.stock||r.pending));\n  if(!a.length)return;\n  const demands=a.map(r=>Math.max(0,Math.floor(demand(i,r,r.price)*.25)));\n  let capacity=Math.max(...demands),totalUnits=0,cash=0;\n  a.forEach((r,k)=>{\n    if(r.pending&&S.week>=r.due){r.stock+=r.pending;r.pending=0}\n    const n=Math.min(capacity,demands[k],r.stock),money=n*r.price;\n    r.stock-=n;r.extraSold+=n;r.turnover+=money;r.lastWeek=S.week;\n    capacity-=n;totalUnits+=n;cash+=money;\n  });\n  p.users+=totalUnits;p.weekly+=cash;p.revenue+=cash;S.cash+=cash;S.lab.income+=cash;\n}\nfunction scheduleStop16(i,gen,delay){\n  const p=S.lab.products[i];\n  if(![1,2].includes(i)||![0,4].includes(delay)||!p||p.gen!==gen||p.remaining||Number.isSafeInteger(p.endWeek16))return;\n  const end=S.week+delay;\n  if(!confirm(p.name+' 将于第 '+end+' 周停止接收新代工订单。已付款订单仍会交货，存货仍可出售；现有玩家与作品不受影响。确认？'))return;\n  p.endWeek16=end;if(!delay)p.auto=false;\n  log(p.name+' 已公告：第 '+end+' 周停产；库存继续销售。');commit();products();\n}\nfunction lifePanel16(i,p){\n  if(!p||p.remaining)return '';\n  let due=stoppedRig16(p,S.week),scheduled=Number.isSafeInteger(p.endWeek16);\n  let schedule=scheduled?(due?'已停产 · '+(p.stock||p.order?'库存及在途订单仍可售':'库存已清'):'已公告 · 第 '+p.endWeek16+' 周停产'):\n    '正常生产 · 停产只关闭新代工订单';\n  let history=retiredShelf16(S,false).filter(x=>x.i===i);\n  return '<section class=\"rigNote\"><b>硬件生命周期</b><br>'+schedule+\n    (scheduled?'':'<div class=\"opts\">'+btn('现在停产','scheduleStop16('+i+','+p.gen+',0)','sub')+btn('4 周后停产','scheduleStop16('+i+','+p.gen+',4)','sub')+'</div>')+\n    (history.length?'<p>历代停产机型 · 换代余货按原售价八折售完，不重复生产</p>'+history.slice().reverse().map(r=>'<small>'+esc(r.name)+'（第 '+r.gen+' 代） · 库存 '+fmt(r.stock)+' 台'+(r.pending?'，在途 '+fmt(r.pending)+' 台':'')+' · 换代后售出 '+fmt(r.extraSold)+' 台 · 回款 '+money(r.turnover)+'</small>').join('<br>'):'')+'</section>';\n}\n(function installLifecycle16(){\n  const oldF=factoryWeek;factoryWeek=function(p,i){\n    if(stoppedRig16(p,S.week)&&p.auto)p.auto=false;\n    oldF(p,i);settleRetired16(S.lab.products[i],i)\n  };\n  const oldAuto=autoSupply;autoSupply=function(p,i){if(stoppedRig16(p,S.week)){p.auto=false;return}return oldAuto(p,i)};\n  const oldAct=rigAct;rigAct=function(n){const p=S.lab.products[productIndex];if(n>0&&stoppedRig16(p,S.week)){toast('本代已停产，不能新增代工订单');return}return oldAct(n)};\n  const oldFlip=flipSupply;flipSupply=function(){const p=S.lab.products[productIndex];if(stoppedRig16(p,S.week)){toast('本代已停产，不能开启自动补货');return}return oldFlip()};\n  const health=supplyHealth244;supplyHealth244=function(i,p){return stoppedRig16(p,S.week)?tip('停产清库 · 现有库存 '+fmt(p.stock)+' 台；已付款订单照常交货，不再接受新订单。'):health(i,p)};\n  const manage=manageRig;manageRig=function(i,p){manage(i,p);if(!p||p.remaining)return;const target=$('prod');\n    if(stoppedRig16(p,S.week)){target.querySelectorAll('.supply button,button[onclick=\"flipSupply()\"]').forEach(b=>{b.disabled=true})}\n    target.insertAdjacentHTML('beforeend',lifePanel16(i,p))\n  };\n  const oldValid=labValid;labValid=function(o){\n    if(!oldValid(o))return false;\n    const nat=v=>Number.isSafeInteger(v)&&v>=0;const ps=o.lab&&o.lab.products||[];\n    for(const p of ps)if(p&&p.endWeek16!=null&&!nat(p.endWeek16))return false;\n    const b=o.tech16&&o.tech16.lifecycle;if(b==null)return true;\n    if(b.version!==1||!Array.isArray(b.archive))return false;\n    const ids=new Set();\n    for(const r of b.archive){\n      if(!r||![1,2].includes(r.i)||!nat(r.gen)||r.gen<1||typeof r.name!=='string'||\n         !Array.isArray(r.parts)||r.parts.length!==(r.i===1?6:8)||r.parts.some(v=>!nat(v)||v>3)||\n         ![r.price,r.stock,r.extraSold,r.turnover,r.retired,r.lastWeek,r.pending,r.due].every(nat)||\n         r.price<50||r.price>2000||r.lastWeek<r.retired||r.due<r.retired)return false;\n      const key=r.i+':'+r.gen;if(ids.has(key))return false;ids.add(key)\n    }\n    return true\n  };\n})();\n;\nconst posters=[0,1,2,3].map((g,i)=>"
+  ]
+]

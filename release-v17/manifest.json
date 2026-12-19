@@ -1,0 +1,25 @@
+{
+  "file": "Studio95-H5-v1.7-Capital-Era-Preview.zip",
+  "size": 23256543,
+  "sha256": "e66b3796513286999f77a930f7d07ebcb1e0c4d0f9ddb4446423e090a1c656e4",
+  "parts": [
+    {
+      "name": "Studio95-H5-v1.7-Capital-Era-Preview.zip.part01",
+      "size": 7800000,
+      "sha256": "54058857f1ff10f8e9706e98ce74c3d71a526cbbea624e18898308ec8181e1c4",
+      "gitSha": "66586854ed1765d85a1937a029015c8c3904afd1"
+    },
+    {
+      "name": "Studio95-H5-v1.7-Capital-Era-Preview.zip.part02",
+      "size": 7800000,
+      "sha256": "4e31a9046177fa901e284c60935751f63f9a168578136e8632a556136ff583f1",
+      "gitSha": "a9ae7504265b6af9d8d614a75ef09e70aef9574a"
+    },
+    {
+      "name": "Studio95-H5-v1.7-Capital-Era-Preview.zip.part03",
+      "size": 7656543,
+      "sha256": "cb8c2d6e629b4fcc30c3798c2f50960ce3db6a68743dd942c37f854372942162",
+      "gitSha": "ff2e4855f5b41cee8c19dd8f019223f4378e5829"
+    }
+  ]
+}
